@@ -1,0 +1,22 @@
+# Compiled executables and build artifacts
+*.exe
+*.out
+*.o
+*.obj
+apc
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

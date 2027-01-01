@@ -1,0 +1,31 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify GCC and Make
+        run: |
+          gcc --version
+          make --version
+
+      - name: Build project
+        run: make clean && make
+
+      - name: Smoke test arithmetic operations
+        run: |
+          test "$(./apc -12 + 5)" = "-7"
+          test "$(./apc -12 - -3)" = "-9"
+          test "$(./apc 123456789 x -987654321)" = "-121932631112635269"
+          test "$(./apc -100 / 25)" = "-4"
+          ./apc 10 / 0 | grep -q "Division by zero"
